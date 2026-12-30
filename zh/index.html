@@ -334,6 +334,15 @@
     .faq details p { color: var(--muted); font-size: 0.95rem; padding-top: 0.6rem; }
     .faq details code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.85em; background: var(--border); padding: 0.1em 0.35em; border-radius: 4px; overflow-wrap: anywhere; }
     .hero .definition { max-width: 640px; margin: 1.05rem auto 0; color: var(--ink); font-size: 0.98rem; line-height: 1.6; }
+    .intro-card {
+      max-width: 760px; margin: 0 auto 2rem; padding: 1.6rem 1.8rem;
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+    }
+    .intro-card h2 { font-family: "PingFang TC", "SF Pro TC", -apple-system, BlinkMacSystemFont, "Heiti TC", "Microsoft JhengHei", sans-serif; font-size: 1.32rem; letter-spacing: 0.01em; margin-bottom: 0.6rem; color: var(--ink); }
+    .intro-card p { color: var(--muted); font-size: 0.97rem; margin-bottom: 0.85rem; }
+    .intro-card ul { padding-left: 1.25rem; color: var(--ink); font-size: 0.94rem; columns: 2; column-gap: 1.5rem; }
+    .intro-card li { margin-bottom: 0.35rem; break-inside: avoid; }
+    @media (max-width: 640px) { .intro-card ul { columns: 1; } }
     .faq-more { text-align: center; margin-top: 1.4rem; font-size: 0.93rem; }
     .faq-more a { color: var(--sage-deep); text-decoration: none; font-weight: 600; }
     .faq-more a:hover { text-decoration: underline; }
@@ -402,6 +411,17 @@
     </div>
     <img class="phone-shot" src="/hero-phone.webp" alt="Lossic 在 iPhone 上顯示 My Library 專輯格狀畫面，含 FLAC 與 ALAC 曲目" width="760" height="1651" fetchpriority="high">
   </header>
+  <section class="intro-card" aria-label="Lossic — 專為 Mac 打造的無損 CD 轉錄與音樂播放器">
+    <h2>Lossic — 專為 Mac 打造的無損 CD 轉錄與音樂播放器</h2>
+    <p>在 Mac 上將 CD 無損轉錄成 FLAC／ALAC，自動辨識專輯並從 MusicBrainz、iTunes 與 Discogs 抓取 metadata 與封面，直接上傳到你自己的 Google Drive，並在 Mac、iPhone 與 iPad 上播放。</p>
+    <ul>
+      <li>在 Mac 上將 CD 無損轉錄為 FLAC 或 ALAC</li>
+      <li>自動辨識專輯資訊與封面（MusicBrainz／iTunes／Discogs）</li>
+      <li>保存前可編輯 metadata 與封面</li>
+      <li>直傳你自己的 Google Drive（最小權限 drive.file）</li>
+      <li>Mac、iPhone、iPad 三平台播放，無 Lossic 後端伺服器</li>
+    </ul>
+  </section>
 
   <section class="features" id="features">
     <h2 class="section-title">把它當成你的音樂庫來打造——因為它本來就是。</h2>

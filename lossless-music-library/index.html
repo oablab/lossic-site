@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Build a Lossless Music Library (Mac, iPhone & Google Drive) | Lossic</title>
+  <meta name="description" content="A practical step-by-step guide to building and owning a lossless FLAC/ALAC music library across Mac, iPhone, iPad, and Google Drive.">
+  <meta property="og:title" content="How to Build a Lossless Music Library (Mac, iPhone & Google Drive) | Lossic">
+  <meta property="og:description" content="A practical step-by-step guide to building and owning a lossless FLAC/ALAC music library across Mac, iPhone, iPad, and Google Drive.">
+  <meta property="og:image" content="https://lossic.app/og.png">
+  <meta property="og:url" content="https://lossic.app/lossless-music-library/">
+  <link rel="canonical" href="https://lossic.app/lossless-music-library/">
+  <link rel="icon" type="image/png" href="/icon.png">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "name": "Lossic",
+      "url": "https://lossic.app/",
+      "logo": "https://lossic.app/icon.png",
+      "email": "tautiu.dev+lossic@gmail.com"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Lossic",
+      "url": "https://lossic.app/lossless-music-library/",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "macOS, iOS, iPadOS",
+      "description": "A practical step-by-step guide to building and owning a lossless FLAC/ALAC music library across Mac, iPhone, iPad, and Google Drive.",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "30-day free trial",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "Monthly subscription",
+          "price": "2.99",
+          "priceCurrency": "USD",
+          "billingIncrement": 1,
+          "unitText": "MONTH"
+        },
+        {
+          "@type": "Offer",
+          "name": "Yearly subscription",
+          "price": "29.99",
+          "priceCurrency": "USD",
+          "billingIncrement": 1,
+          "unitText": "YEAR"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Lossic",
+          "item": "https://lossic.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Step-by-Step Guide",
+          "item": "https://lossic.app/lossless-music-library/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much storage does a lossless CD library need?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A typical 1-hour audio CD ripped to FLAC or ALAC uses roughly 300–450 MB, so 100 CDs fit comfortably in about 35–45 GB of Google Drive storage."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I keep DSD files or convert them?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "iOS has no native DSD decoder. For reliable mobile playback without silent on-the-fly conversion, convert DSD once to 24-bit ALAC or FLAC before importing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I try Lossic before paying?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Every new install includes a 30-day full-feature trial with no card required. After that it is US$2.99/month or US$29.99/year for Mac, iPhone, and iPad."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+    :root {
+      --sage: #A8B394;
+      --sage-deep: #4A5340;
+      --sage-tint: #E7EADD;
+      --ink: #333B2B;
+      --muted: #757D66;
+      --bg: #F6F5EE;
+      --card: #FDFDF9;
+      --border: #DEE2D4;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-font-smoothing: antialiased; }
+    body {
+      background: var(--bg); color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+      line-height: 1.65;
+    }
+    nav {
+      max-width: 1080px; margin: 0 auto; padding: 1.25rem 1.5rem;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.8rem;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 0.6rem;
+      font-weight: 700; font-size: 1.05rem; letter-spacing: -0.01em;
+      color: var(--ink); text-decoration: none;
+    }
+    .brand img { width: 28px; height: 28px; border-radius: 7px; }
+    nav .links { display: flex; gap: 1.2rem; align-items: center; flex-wrap: wrap; }
+    nav .links a { color: var(--muted); text-decoration: none; font-size: 0.92rem; font-weight: 500; }
+    nav .links a:hover { color: var(--ink); }
+    main { max-width: 800px; margin: 0 auto; padding: 2.2rem 1.5rem 3.5rem; }
+    .eyebrow {
+      display: inline-block; background: var(--sage-tint); color: var(--sage-deep);
+      border: 1px solid var(--border); border-radius: 999px;
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+      padding: 0.25rem 0.75rem; margin-bottom: 1rem;
+    }
+    h1 {
+      font-family: Georgia, "New York", serif;
+      font-size: clamp(1.9rem, 4vw, 2.65rem); line-height: 1.18; letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+    .answer {
+      background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--sage-deep);
+      border-radius: 12px; padding: 1.15rem 1.35rem; font-size: 1.03rem; color: var(--ink); margin-bottom: 1.6rem;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-bottom: 2rem; }
+    .cta.live {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--sage-deep); color: #fff;
+      border: 1.5px solid var(--sage-deep); border-radius: 12px;
+      padding: 0.8rem 1.35rem; font-weight: 600; font-size: 0.95rem;
+      text-decoration: none;
+    }
+    .cta.live:hover { filter: brightness(1.08); }
+    .hero-visual {
+      display: flex; align-items: center; justify-content: center; gap: 1.5rem;
+      background: var(--sage-tint); border: 1px solid var(--border); border-radius: 18px;
+      padding: 1.5rem; margin-bottom: 2.2rem;
+    }
+    .hero-visual img.shot {
+      width: min(210px, 48%); height: auto; border-radius: 16px;
+      box-shadow: 0 12px 30px rgba(51, 59, 43, 0.16);
+    }
+    .hero-visual .shot-meta { max-width: 340px; color: var(--muted); font-size: 0.94rem; }
+    .hero-visual .shot-meta strong { display: block; color: var(--ink); margin-bottom: 0.35rem; font-size: 1.02rem; }
+    .content-block { margin-bottom: 2rem; }
+    .content-block h2 {
+      font-family: Georgia, "New York", serif; font-size: 1.45rem;
+      letter-spacing: -0.015em; margin-bottom: 0.75rem;
+    }
+    .content-block p { color: var(--muted); margin-bottom: 0.75rem; }
+    .content-block ul, .content-block ol { padding-left: 1.35rem; color: var(--muted); }
+    .content-block li { margin-bottom: 0.55rem; }
+    .content-block strong { color: var(--ink); }
+    .content-block a { color: var(--sage-deep); }
+    code {
+      font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.86em;
+      background: var(--border); padding: 0.1em 0.35em; border-radius: 4px;
+    }
+    .spec-table-wrap { overflow-x: auto; }
+    .spec-table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .spec-table th, .spec-table td { text-align: left; padding: 0.75rem 0.95rem; border-bottom: 1px solid var(--border); font-size: 0.93rem; vertical-align: top; }
+    .spec-table th { color: var(--ink); font-weight: 600; width: 32%; background: rgba(231, 234, 221, 0.45); }
+    .spec-table td { color: var(--muted); }
+    .spec-table tr:last-child th, .spec-table tr:last-child td { border-bottom: none; }
+    .mini-faq { margin-top: 2.2rem; padding-top: 1.8rem; border-top: 1px solid var(--border); }
+    .mini-faq h2 { font-family: Georgia, "New York", serif; font-size: 1.4rem; margin-bottom: 0.8rem; }
+    .mini-faq details { border-bottom: 1px solid var(--border); padding: 0.85rem 0.1rem; }
+    .mini-faq summary { cursor: pointer; font-weight: 600; font-size: 0.98rem; list-style: none; display: flex; justify-content: space-between; gap: 0.6rem; }
+    .mini-faq summary::after { content: "+"; color: var(--sage-deep); font-size: 1.2rem; flex-shrink: 0; }
+    .mini-faq details[open] summary::after { content: "–"; }
+    .mini-faq details p { color: var(--muted); font-size: 0.94rem; padding-top: 0.5rem; }
+    .related { margin-top: 2.4rem; padding: 1.4rem; background: var(--card); border: 1px solid var(--border); border-radius: 14px; }
+    .related h3 { font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin-bottom: 0.75rem; }
+    .related .related-links { display: flex; flex-wrap: wrap; gap: 0.6rem 1.2rem; font-size: 0.94rem; }
+    .related a { color: var(--sage-deep); text-decoration: none; font-weight: 600; }
+    .related a:hover { text-decoration: underline; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2.2rem 1.5rem; text-align: center;
+      color: var(--muted); font-size: 0.88rem;
+    }
+    footer a { color: var(--sage-deep); text-decoration: none; margin: 0 0.2rem; }
+    @media (max-width: 600px) {
+      .hero-visual { flex-direction: column; text-align: center; }
+      .hero-visual img.shot { width: 190px; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a class="brand" href="/?lang=en"><img src="/icon.png" alt="Lossic icon" width="28" height="28">Lossic</a>
+    <div class="links">
+      <a href="/?lang=en">Home</a>
+      <a href="/faq/">FAQ</a>
+      <a href="/releases/">Release notes</a>
+      <a href="mailto:tautiu.dev+lossic@gmail.com">Support</a>
+    </div>
+  </nav>
+  <main>
+    <span class="eyebrow">Step-by-Step Guide</span>
+    <h1>How to Build a Lossless Music Library You Actually Own</h1>
+    <p class="answer">Building a private lossless music library takes four decisions: pick a lossless format (FLAC or ALAC), digitize your CDs and imports cleanly with accurate tags, store the files somewhere you control (like your own Google Drive), and use a player that streams original bytes without transcoding. Lossic connects ripping, Drive storage, and Apple-device playback in one workflow.</p>
+    <div class="cta-row">
+      <a class="cta live" href="https://apps.apple.com/us/app/lossic-pro/id6815342921">Download for Mac</a>
+      <a class="cta live" href="https://apps.apple.com/us/app/lossic-hi-res-music-player/id6797797967">Download for iPhone &amp; iPad</a>
+    </div>
+    <div class="hero-visual">
+      <img class="shot" src="/hero-phone.webp" alt="Lossic showing lossless FLAC and ALAC albums from Google Drive" width="760" height="1651" loading="lazy">
+      <div class="shot-meta">
+        <strong>From disc to pocket — zero servers</strong>
+        Rip CDs on Mac to FLAC or ALAC, store directly in your own Google Drive (<code>drive.file</code> scope), and stream original bytes on Mac, iPhone, and iPad.
+      </div>
+    </div>
+    <section class="content-block">
+      <h2>1. Choose your lossless format: FLAC or ALAC</h2>
+      <p>Both FLAC and ALAC preserve 100% of CD audio data (16-bit / 44.1 kHz) and support high-resolution PCM (24-bit / 96 kHz or 192 kHz). Choose <strong>FLAC</strong> for broad cross-platform compatibility, or <strong>ALAC</strong> if you want native Apple container compatibility. Avoid re-encoding from lossy sources like MP3 — always rip from CD or download lossless originals.</p>
+    </section>
+    <section class="content-block">
+      <h2>2. Collect clean metadata and artwork from day one</h2>
+      <p>A well-tagged library makes browsing by album, artist, composer, and disc number effortless. When ripping CDs with Lossic Pro, metadata and covers are pulled from MusicBrainz, iTunes, and Discogs automatically, and you can paste a Discogs release URL or ID for obscure pressings so wrong covers never get burned into every track.</p>
+    </section>
+    <section class="content-block">
+      <h2>3. Keep your master library in storage you control</h2>
+      <p>Rather than locking your files inside a proprietary cloud locker, keep them in your own Google Drive. With Lossic, your device communicates directly with Google Drive under the minimal <code>drive.file</code> scope — no Lossic account, no middleman server, and no copy of your library held by a third party.</p>
+    </section>
+    <section class="content-block">
+      <h2>4. Stream original bytes — never silently transcode</h2>
+      <p>What is the point of storing lossless FLAC/ALAC if your mobile player quietly converts it to AAC? Lossic streams original bytes via HTTP range requests, keeps played tracks cached for offline listening, and displays the true format badge in the player.</p>
+    </section>
+    <section class="content-block">
+      <h2>5. Where Lossic fits in your workflow</h2>
+      <p>If you already have FLAC/ALAC albums from Bandcamp, Qobuz, or desktop rippers like XLD, import them directly into Lossic. When you buy a new CD, pop it into your Mac with Lossic Pro to rip, tag, upload to Google Drive, and start listening on iPhone or iPad minutes later.</p>
+    </section>
+    <section class="mini-faq">
+      <h2>Frequently asked questions</h2>
+      <details>
+        <summary>How much storage does a lossless CD library need?</summary>
+        <p>A typical 1-hour audio CD ripped to FLAC or ALAC uses roughly 300–450 MB, so 100 CDs fit comfortably in about 35–45 GB of Google Drive storage.</p>
+      </details>
+      <details>
+        <summary>Should I keep DSD files or convert them?</summary>
+        <p>iOS has no native DSD decoder. For reliable mobile playback without silent on-the-fly conversion, convert DSD once to 24-bit ALAC or FLAC before importing.</p>
+      </details>
+      <details>
+        <summary>Can I try Lossic before paying?</summary>
+        <p>Yes. Every new install includes a 30-day full-feature trial with no card required. After that it is US$2.99/month or US$29.99/year for Mac, iPhone, and iPad.</p>
+      </details>
+    </section>
+    <aside class="related">
+      <h3>More guides</h3>
+      <div class="related-links">
+      <a href="/mac-cd-ripper/">Mac CD Ripper</a>
+      <a href="/flac-cd-ripper/">Rip CD to FLAC & ALAC</a>
+      <a href="/cd-to-google-drive/">CD to Google Drive</a>
+      <a href="/lossic-vs-xld/">Lossic vs XLD</a>
+        <a href="/faq/">All 14 FAQs →</a>
+      </div>
+    </aside>
+  </main>
+  <footer>
+    <div>From the maker of <a href="https://foldic.app">Foldic</a>.</div>
+    <div><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></div>
+    <div>© 2026 Lossic</div>
+  </footer>
+</body>
+</html>

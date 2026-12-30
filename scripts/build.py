@@ -39,6 +39,15 @@ L["en"] = {
     "support": "Support",
     "h1": "Your music collection doesn't live on a shelf.<br><em>It lives in your pocket.</em>",
     "definition": "Lossic is a CD ripper and lossless player: rip CDs on Mac to FLAC/ALAC, keep them in your own Google Drive, and play them on iPhone, iPad and Mac.",
+    "intro_title": "Lossic — Lossless CD Ripper &amp; Music Player for Mac",
+    "intro_body": "Rip audio CDs on Mac to FLAC or ALAC, automatically look up albums and fetch metadata and cover art from MusicBrainz, iTunes, and Discogs, upload directly to your own Google Drive, and play across Mac, iPhone, and iPad.",
+    "intro_bullets": [
+        "Rip CDs losslessly to FLAC or ALAC on Mac",
+        "Automatic album lookup (MusicBrainz, iTunes &amp; Discogs)",
+        "Editable metadata and cover art before saving",
+        "Direct upload to your own Google Drive (drive.file scope)",
+        "Instant playback on Mac, iPhone &amp; iPad — zero Lossic backend",
+    ],
     "sub": "Lossless music in your own Google Drive, playing the moment you tap — no servers in between, no re-encoding. And with Lossic Pro on your Mac: insert a CD, and minutes later it plays on your iPhone. One unbroken pipeline, from disc to pocket.",
     "faq_page_title": "Lossic FAQ — Lossless CD Ripper & Google Drive Player",
     "faq_page_desc": "Answers to 14 common questions about Lossic: Google Drive privacy, AccurateRip and App Sandbox, DSD, formats, streaming speed, Discogs covers, AI stories, and pricing.",
@@ -126,6 +135,15 @@ L["zh"] = {
     "support": "支援",
     "h1": '你的音樂收藏，不在書架上<br><em>在你的口袋裡</em>',
     "definition": "Lossic 是一款 CD 轉錄工具與無損播放器：在 Mac 上將 CD 轉錄成 FLAC／ALAC，存在你自己的 Google Drive，並在 iPhone、iPad 與 Mac 上播放。",
+    "intro_title": "Lossic — 專為 Mac 打造的無損 CD 轉錄與音樂播放器",
+    "intro_body": "在 Mac 上將 CD 無損轉錄成 FLAC／ALAC，自動辨識專輯並從 MusicBrainz、iTunes 與 Discogs 抓取 metadata 與封面，直接上傳到你自己的 Google Drive，並在 Mac、iPhone 與 iPad 上播放。",
+    "intro_bullets": [
+        "在 Mac 上將 CD 無損轉錄為 FLAC 或 ALAC",
+        "自動辨識專輯資訊與封面（MusicBrainz／iTunes／Discogs）",
+        "保存前可編輯 metadata 與封面",
+        "直傳你自己的 Google Drive（最小權限 drive.file）",
+        "Mac、iPhone、iPad 三平台播放，無 Lossic 後端伺服器",
+    ],
     "sub": "放在你自己 Google Drive 的無損音樂，一點即播——中間沒有伺服器、不重新編碼。配上 Mac 的 Lossic Pro：放入 CD，幾分鐘後 iPhone 直接播放。從光碟到口袋，一口氣解決。",
     "faq_page_title": "Lossic 常見問題 — 無損 CD 轉錄與 Google Drive 播放器",
     "faq_page_desc": "完整解答關於 Lossic 的 14 個常見問題：Google Drive 隱私、AccurateRip 與 App Sandbox、DSD、支援格式、秒開速度、Discogs 封面、AI 導聆與價格。",
@@ -212,6 +230,15 @@ L["ja"] = {
     "support": "サポート",
     "h1": 'あなたのコレクションは、棚の上ではなく<br><em>ポケットの中に</em>',
     "definition": "Lossic は CD リッパー兼ロスレスプレイヤーです：Mac で CD を FLAC／ALAC にリッピングし、ご自身の Google Drive に保存して、iPhone・iPad・Mac で再生できます。",
+    "intro_title": "Lossic — Mac 向けロスレス CD リッパー＆音楽プレイヤー",
+    "intro_body": "Mac で CD を FLAC／ALAC にリッピングし、MusicBrainz・iTunes・Discogs からアルバム情報とジャケットを自動取得。ご自身の Google Drive へ直接アップロードして、Mac・iPhone・iPad で再生できます。",
+    "intro_bullets": [
+        "Mac で CD を FLAC／ALAC にロスレス変換",
+        "MusicBrainz・iTunes・Discogs から自動取得",
+        "保存前にメタデータとジャケットを編集可能",
+        "ご自身の Google Drive へ直接保存（drive.file 権限）",
+        "Mac・iPhone・iPad で再生、Lossic バックエンドなし",
+    ],
     "sub": "あなた自身の Google Drive にあるロスレス音源が、タップした瞬間に鳴る——間にサーバーなし、再エンコードなし。Mac の Lossic Pro と合わせれば、CD を入れて数分後には iPhone で再生。ディスクからポケットまで、一本の流れ。",
     "faq_page_title": "Lossic よくある質問 — ロスレス CD リッパー＆Google Drive プレイヤー",
     "faq_page_desc": "Lossic に関する 14 のよくある質問：Google Drive のプライバシー、AccurateRip と App Sandbox、DSD、対応フォーマット、再生速度、Discogs ジャケット、AI 解説、価格。",
@@ -530,6 +557,17 @@ def page(code):
         nav += f'\n      <a href="{releases_href}">{releases_label}</a>'
     og_url = "https://lossic.app" + t["path"]
     definition_html = f'\n    <p class="definition">{t["definition"]}</p>' if t.get("definition") else ""
+    if t.get("intro_bullets"):
+        bullets = "\n".join(f"      <li>{b}</li>" for b in t["intro_bullets"])
+        intro_html = f'''\n  <section class="intro-card" aria-label="{t["intro_title"]}">
+    <h2>{t["intro_title"]}</h2>
+    <p>{t["intro_body"]}</p>
+    <ul>
+{bullets}
+    </ul>
+  </section>'''
+    else:
+        intro_html = ""
     faq_href = "/faq/" if code == "en" else f"/{code}/faq/"
     faq_more_html = f'\n    <p class="faq-more"><a href="{faq_href}">{t["faq_page_link"]}</a></p>' if t.get("faq_page_link") else ""
     ld_html = json_ld_block(code, og_url, include_app=True) if code in ("en", "zh", "ja") else ""
@@ -704,6 +742,15 @@ def page(code):
     .faq details p {{ color: var(--muted); font-size: 0.95rem; padding-top: 0.6rem; }}
     .faq details code {{ font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.85em; background: var(--border); padding: 0.1em 0.35em; border-radius: 4px; overflow-wrap: anywhere; }}
     .hero .definition {{ max-width: 640px; margin: 1.05rem auto 0; color: var(--ink); font-size: 0.98rem; line-height: 1.6; }}
+    .intro-card {{
+      max-width: 760px; margin: 0 auto 2rem; padding: 1.6rem 1.8rem;
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+    }}
+    .intro-card h2 {{ font-family: {t["font_head"]}; font-size: 1.32rem; letter-spacing: {t["letter_spacing"]}; margin-bottom: 0.6rem; color: var(--ink); }}
+    .intro-card p {{ color: var(--muted); font-size: 0.97rem; margin-bottom: 0.85rem; }}
+    .intro-card ul {{ padding-left: 1.25rem; color: var(--ink); font-size: 0.94rem; columns: 2; column-gap: 1.5rem; }}
+    .intro-card li {{ margin-bottom: 0.35rem; break-inside: avoid; }}
+    @media (max-width: 640px) {{ .intro-card ul {{ columns: 1; }} }}
     .faq-more {{ text-align: center; margin-top: 1.4rem; font-size: 0.93rem; }}
     .faq-more a {{ color: var(--sage-deep); text-decoration: none; font-weight: 600; }}
     .faq-more a:hover {{ text-decoration: underline; }}
@@ -760,7 +807,7 @@ def page(code):
       <a class="cta live" href="{APP_STORE_MAC}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 20.5h8M12 17v3.5"/></svg>{t["cta_mac"]}</a>
     </div>
     <img class="phone-shot" src="/hero-phone.webp" alt="{t["hero_alt"]}" width="760" height="1651" fetchpriority="high">
-  </header>
+  </header>{intro_html}
 
   <section class="features" id="features">
     <h2 class="section-title">{t["features_title"]}</h2>

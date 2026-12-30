@@ -34,6 +34,11 @@
 ## Pages
 - English Homepage: https://lossic.app/?lang=en
 - English FAQ (full standalone page, 14 Q&As): https://lossic.app/faq/
+- Mac CD Ripper Guide: https://lossic.app/mac-cd-ripper/
+- Rip CD to FLAC & ALAC on Mac: https://lossic.app/flac-cd-ripper/
+- CD to Google Drive Pipeline: https://lossic.app/cd-to-google-drive/
+- Lossic vs XLD Comparison: https://lossic.app/lossic-vs-xld/
+- Lossless Music Library Guide: https://lossic.app/lossless-music-library/
 - English Release Notes: https://lossic.app/releases/
 - Traditional Chinese Homepage: https://lossic.app/zh/
 - Traditional Chinese FAQ: https://lossic.app/zh/faq/

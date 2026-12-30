@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lossic — Mac CD Ripper in the App Store (FLAC & ALAC)</title>
+  <meta name="description" content="Looking for a Mac CD ripper on the App Store? Lossic rips CDs to FLAC or ALAC on Mac, fetches metadata and covers from MusicBrainz, iTunes, and Discogs, uploads to your Google Drive, and plays on Mac, iPhone, and iPad.">
+  <meta property="og:title" content="Lossic — Mac CD Ripper in the App Store (FLAC & ALAC)">
+  <meta property="og:description" content="Looking for a Mac CD ripper on the App Store? Lossic rips CDs to FLAC or ALAC on Mac, fetches metadata and covers from MusicBrainz, iTunes, and Discogs, uploads to your Google Drive, and plays on Mac, iPhone, and iPad.">
+  <meta property="og:image" content="https://lossic.app/og.png">
+  <meta property="og:url" content="https://lossic.app/mac-cd-ripper/">
+  <link rel="canonical" href="https://lossic.app/mac-cd-ripper/">
+  <link rel="icon" type="image/png" href="/icon.png">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "name": "Lossic",
+      "url": "https://lossic.app/",
+      "logo": "https://lossic.app/icon.png",
+      "email": "tautiu.dev+lossic@gmail.com"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Lossic",
+      "url": "https://lossic.app/mac-cd-ripper/",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "macOS, iOS, iPadOS",
+      "description": "Looking for a Mac CD ripper on the App Store? Lossic rips CDs to FLAC or ALAC on Mac, fetches metadata and covers from MusicBrainz, iTunes, and Discogs, uploads to your Google Drive, and plays on Mac, iPhone, and iPad.",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "30-day free trial",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "Monthly subscription",
+          "price": "2.99",
+          "priceCurrency": "USD",
+          "billingIncrement": 1,
+          "unitText": "MONTH"
+        },
+        {
+          "@type": "Offer",
+          "name": "Yearly subscription",
+          "price": "29.99",
+          "priceCurrency": "USD",
+          "billingIncrement": 1,
+          "unitText": "YEAR"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Lossic",
+          "item": "https://lossic.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Mac App Store CD Ripper",
+          "item": "https://lossic.app/mac-cd-ripper/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is Lossic the best Mac CD ripper?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on what you value. If you want a Mac App Store app that rips CDs to FLAC/ALAC, fetches tags and covers, uploads straight to your Google Drive, and plays on Mac, iPhone, and iPad in one workflow, Lossic is built for that. If you require AccurateRip verification logs, choose a non-App-Store tool like XLD or dBpoweramp."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Lossic support AccurateRip verification?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. AccurateRip requires low-level drive access that Apple's App Sandbox doesn't allow any App Store app — things like raw audio sectors, C2 error flags, subchannel data, the full TOC, and read-offset correction."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need a separate app to play ripped CDs on iPhone?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Ripped albums upload straight to your own Google Drive and appear automatically in Lossic on iPhone, iPad, and Mac under the same subscription."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+    :root {
+      --sage: #A8B394;
+      --sage-deep: #4A5340;
+      --sage-tint: #E7EADD;
+      --ink: #333B2B;
+      --muted: #757D66;
+      --bg: #F6F5EE;
+      --card: #FDFDF9;
+      --border: #DEE2D4;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-font-smoothing: antialiased; }
+    body {
+      background: var(--bg); color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+      line-height: 1.65;
+    }
+    nav {
+      max-width: 1080px; margin: 0 auto; padding: 1.25rem 1.5rem;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.8rem;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 0.6rem;
+      font-weight: 700; font-size: 1.05rem; letter-spacing: -0.01em;
+      color: var(--ink); text-decoration: none;
+    }
+    .brand img { width: 28px; height: 28px; border-radius: 7px; }
+    nav .links { display: flex; gap: 1.2rem; align-items: center; flex-wrap: wrap; }
+    nav .links a { color: var(--muted); text-decoration: none; font-size: 0.92rem; font-weight: 500; }
+    nav .links a:hover { color: var(--ink); }
+    main { max-width: 800px; margin: 0 auto; padding: 2.2rem 1.5rem 3.5rem; }
+    .eyebrow {
+      display: inline-block; background: var(--sage-tint); color: var(--sage-deep);
+      border: 1px solid var(--border); border-radius: 999px;
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+      padding: 0.25rem 0.75rem; margin-bottom: 1rem;
+    }
+    h1 {
+      font-family: Georgia, "New York", serif;
+      font-size: clamp(1.9rem, 4vw, 2.65rem); line-height: 1.18; letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+    .answer {
+      background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--sage-deep);
+      border-radius: 12px; padding: 1.15rem 1.35rem; font-size: 1.03rem; color: var(--ink); margin-bottom: 1.6rem;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-bottom: 2rem; }
+    .cta.live {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--sage-deep); color: #fff;
+      border: 1.5px solid var(--sage-deep); border-radius: 12px;
+      padding: 0.8rem 1.35rem; font-weight: 600; font-size: 0.95rem;
+      text-decoration: none;
+    }
+    .cta.live:hover { filter: brightness(1.08); }
+    .hero-visual {
+      display: flex; align-items: center; justify-content: center; gap: 1.5rem;
+      background: var(--sage-tint); border: 1px solid var(--border); border-radius: 18px;
+      padding: 1.5rem; margin-bottom: 2.2rem;
+    }
+    .hero-visual img.shot {
+      width: min(210px, 48%); height: auto; border-radius: 16px;
+      box-shadow: 0 12px 30px rgba(51, 59, 43, 0.16);
+    }
+    .hero-visual .shot-meta { max-width: 340px; color: var(--muted); font-size: 0.94rem; }
+    .hero-visual .shot-meta strong { display: block; color: var(--ink); margin-bottom: 0.35rem; font-size: 1.02rem; }
+    .content-block { margin-bottom: 2rem; }
+    .content-block h2 {
+      font-family: Georgia, "New York", serif; font-size: 1.45rem;
+      letter-spacing: -0.015em; margin-bottom: 0.75rem;
+    }
+    .content-block p { color: var(--muted); margin-bottom: 0.75rem; }
+    .content-block ul, .content-block ol { padding-left: 1.35rem; color: var(--muted); }
+    .content-block li { margin-bottom: 0.55rem; }
+    .content-block strong { color: var(--ink); }
+    .content-block a { color: var(--sage-deep); }
+    code {
+      font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.86em;
+      background: var(--border); padding: 0.1em 0.35em; border-radius: 4px;
+    }
+    .spec-table-wrap { overflow-x: auto; }
+    .spec-table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .spec-table th, .spec-table td { text-align: left; padding: 0.75rem 0.95rem; border-bottom: 1px solid var(--border); font-size: 0.93rem; vertical-align: top; }
+    .spec-table th { color: var(--ink); font-weight: 600; width: 32%; background: rgba(231, 234, 221, 0.45); }
+    .spec-table td { color: var(--muted); }
+    .spec-table tr:last-child th, .spec-table tr:last-child td { border-bottom: none; }
+    .mini-faq { margin-top: 2.2rem; padding-top: 1.8rem; border-top: 1px solid var(--border); }
+    .mini-faq h2 { font-family: Georgia, "New York", serif; font-size: 1.4rem; margin-bottom: 0.8rem; }
+    .mini-faq details { border-bottom: 1px solid var(--border); padding: 0.85rem 0.1rem; }
+    .mini-faq summary { cursor: pointer; font-weight: 600; font-size: 0.98rem; list-style: none; display: flex; justify-content: space-between; gap: 0.6rem; }
+    .mini-faq summary::after { content: "+"; color: var(--sage-deep); font-size: 1.2rem; flex-shrink: 0; }
+    .mini-faq details[open] summary::after { content: "–"; }
+    .mini-faq details p { color: var(--muted); font-size: 0.94rem; padding-top: 0.5rem; }
+    .related { margin-top: 2.4rem; padding: 1.4rem; background: var(--card); border: 1px solid var(--border); border-radius: 14px; }
+    .related h3 { font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin-bottom: 0.75rem; }
+    .related .related-links { display: flex; flex-wrap: wrap; gap: 0.6rem 1.2rem; font-size: 0.94rem; }
+    .related a { color: var(--sage-deep); text-decoration: none; font-weight: 600; }
+    .related a:hover { text-decoration: underline; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2.2rem 1.5rem; text-align: center;
+      color: var(--muted); font-size: 0.88rem;
+    }
+    footer a { color: var(--sage-deep); text-decoration: none; margin: 0 0.2rem; }
+    @media (max-width: 600px) {
+      .hero-visual { flex-direction: column; text-align: center; }
+      .hero-visual img.shot { width: 190px; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a class="brand" href="/?lang=en"><img src="/icon.png" alt="Lossic icon" width="28" height="28">Lossic</a>
+    <div class="links">
+      <a href="/?lang=en">Home</a>
+      <a href="/faq/">FAQ</a>
+      <a href="/releases/">Release notes</a>
+      <a href="mailto:tautiu.dev+lossic@gmail.com">Support</a>
+    </div>
+  </nav>
+  <main>
+    <span class="eyebrow">Mac App Store CD Ripper</span>
+    <h1>A Mac CD Ripper Built for Your Whole Listening Pipeline</h1>
+    <p class="answer">Lossic is a CD ripper and lossless player available on the Mac App Store. Insert a CD on Mac to rip it losslessly to FLAC or ALAC, pull metadata and album art from MusicBrainz, iTunes, and Discogs, upload straight to your own Google Drive, and play instantly on Mac, iPhone, and iPad — with no Lossic server in between.</p>
+    <div class="cta-row">
+      <a class="cta live" href="https://apps.apple.com/us/app/lossic-pro/id6815342921">Download for Mac</a>
+      <a class="cta live" href="https://apps.apple.com/us/app/lossic-hi-res-music-player/id6797797967">Download for iPhone &amp; iPad</a>
+    </div>
+    <div class="hero-visual">
+      <img class="shot" src="/hero-phone.webp" alt="Lossic showing lossless FLAC and ALAC albums from Google Drive" width="760" height="1651" loading="lazy">
+      <div class="shot-meta">
+        <strong>From disc to pocket — zero servers</strong>
+        Rip CDs on Mac to FLAC or ALAC, store directly in your own Google Drive (<code>drive.file</code> scope), and stream original bytes on Mac, iPhone, and iPad.
+      </div>
+    </div>
+    <section class="content-block">
+      <h2>How Lossic handles CD ripping on Mac</h2>
+      <p>Lossic Pro removes the usual multi-app juggle between ripping, tagging, syncing, and mobile playback:</p>
+<ul>
+  <li><strong>Automatic album lookup:</strong> Insert a disc and Lossic queries MusicBrainz, iTunes, and Discogs for track titles, artist, album, year, and cover art.</li>
+  <li><strong>Discogs fallback for obscure pressings:</strong> When automatic lookup cannot confirm an exact match, paste a Discogs release URL or numeric release ID in the rip window.</li>
+  <li><strong>Lossless output:</strong> Rip directly to FLAC or ALAC without lossy compression.</li>
+  <li><strong>Editable metadata &amp; artwork:</strong> Review or adjust tags and covers before files land in your library.</li>
+  <li><strong>Direct Google Drive upload:</strong> Ripped albums upload from your Mac straight to your own Google Drive under Google's minimal <code>drive.file</code> scope.</li>
+  <li><strong>Cross-device playback:</strong> Open Lossic on iPhone, iPad, or Mac and your new album appears ready to stream in about 0.2 seconds once queued.</li>
+</ul>
+    </section>
+    <section class="content-block">
+      <h2>Requirements &amp; honest App Store limitations</h2>
+      <p>Because Lossic is distributed through the Mac App Store, it runs inside Apple's App Sandbox. That brings simple install, automatic updates, and strict privacy — and one clear technical boundary:</p>
+<ul>
+  <li><strong>No AccurateRip verification:</strong> AccurateRip requires low-level optical drive access (raw audio sectors, C2 error flags, subchannel data, full TOC, and read-offset correction) that Apple's App Sandbox does not allow any App Store app. Every Mac ripper with AccurateRip — such as XLD, dBpoweramp, fre:ac, and Silverside — is distributed outside the Mac App Store.</li>
+  <li><strong>No native DSD playback:</strong> iOS has no DSD decoder. Convert DSD once to 24-bit ALAC or FLAC before importing if you have SACD-derived files.</li>
+  <li><strong>Hardware needed:</strong> Any Mac with macOS and a USB/external optical drive (or built-in drive on older Macs).</li>
+</ul>
+    </section>
+    <section class="content-block">
+      <h2>Formats, platforms &amp; pricing</h2>
+      <div class="spec-table-wrap"><table class="spec-table">
+  <tr><th>CD Ripping</th><td>Mac (Lossic Pro on Mac App Store)</td></tr>
+  <tr><th>Playback</th><td>Mac, iPhone, iPad (one subscription unlocks all)</td></tr>
+  <tr><th>Output Formats</th><td>FLAC, ALAC (also plays AAC &amp; MP3)</td></tr>
+  <tr><th>Storage</th><td>Your own Google Drive (<code>drive.file</code> scope, no Lossic backend)</td></tr>
+  <tr><th>Pricing</th><td>Free download · 30-day full-feature trial · US$2.99/mo or US$29.99/yr</td></tr>
+</table></div>
+    </section>
+    <section class="mini-faq">
+      <h2>Frequently asked questions</h2>
+      <details>
+        <summary>Is Lossic the best Mac CD ripper?</summary>
+        <p>It depends on what you value. If you want a Mac App Store app that rips CDs to FLAC/ALAC, fetches tags and covers, uploads straight to your Google Drive, and plays on Mac, iPhone, and iPad in one workflow, Lossic is built for that. If you require AccurateRip verification logs, choose a non-App-Store tool like XLD or dBpoweramp.</p>
+      </details>
+      <details>
+        <summary>Does Lossic support AccurateRip verification?</summary>
+        <p>No. AccurateRip requires low-level drive access that Apple's App Sandbox doesn't allow any App Store app — things like raw audio sectors, C2 error flags, subchannel data, the full TOC, and read-offset correction.</p>
+      </details>
+      <details>
+        <summary>Do I need a separate app to play ripped CDs on iPhone?</summary>
+        <p>No. Ripped albums upload straight to your own Google Drive and appear automatically in Lossic on iPhone, iPad, and Mac under the same subscription.</p>
+      </details>
+    </section>
+    <aside class="related">
+      <h3>More guides</h3>
+      <div class="related-links">
+      <a href="/flac-cd-ripper/">Rip CD to FLAC & ALAC</a>
+      <a href="/cd-to-google-drive/">CD to Google Drive</a>
+      <a href="/lossic-vs-xld/">Lossic vs XLD</a>
+      <a href="/lossless-music-library/">Lossless Music Library Guide</a>
+        <a href="/faq/">All 14 FAQs →</a>
+      </div>
+    </aside>
+  </main>
+  <footer>
+    <div>From the maker of <a href="https://foldic.app">Foldic</a>.</div>
+    <div><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></div>
+    <div>© 2026 Lossic</div>
+  </footer>
+</body>
+</html>
