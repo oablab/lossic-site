@@ -336,6 +336,10 @@
         <p>どのリリースかを直接指定してください。<a href="https://www.discogs.com">Discogs</a> でお手元の CD のリリースページを探し、その URL をリッピング画面の「Discogs のリリース URL または ID を貼り付け」欄に貼るだけです。URL 全体（例：<code>https://www.discogs.com/release/12727624-…</code>）でも、番号 <code>12727624</code> だけでも構いません。Lossic がそのリリースのジャケットと曲情報を取得します。自動認識は意図的に厳しくしています（空白のジャケットは目に見えて直せますが、間違ったジャケットは全トラックに静かに焼き込まれてしまうため）。マイナー盤や地域限定盤ではこの方法が想定どおりの手順です。</p>
       </details>
       <details>
+        <summary>Lossic は AccurateRip 検証に対応していますか？</summary>
+        <p>いいえ。AccurateRip には、Apple の App Sandbox がどの App Store アプリにも許可していない低レベルの光学ドライブアクセス（raw audio sectors、C2 エラーフラグ、subchannel、完全な TOC、read offset 補正など）が必要です。そのため、XLD、dBpoweramp、fre:ac、Silverside といった AccurateRip 対応の Mac リッパーはいずれも Mac App Store 外で配布されています。App Store の枠内で、Lossic は「ディスクからポケットへ」の手軽な流れに集中しています：CD を入れるだけでアルバムを自動認識し、MusicBrainz・iTunes・Discogs からメタデータとジャケットを取得して FLAC／ALAC にロスレス変換、ご自身の Google Drive へ直接保存して Mac・iPhone・iPad で再生できます。</p>
+      </details>
+      <details>
         <summary>「物語」機能はどう動くのですか？</summary>
         <p>再生画面を右にスワイプすると、Lossic が AI に演奏者とその曲の紹介を頼みます。文脈はトラックに埋め込まれたタグから——Gemini の場合はアルバムジャケットも使います。提案された3つの質問はワンタップ、「もっと聞く」を開けば再生中の曲について会話を続けられます。</p>
       </details>

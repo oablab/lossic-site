@@ -357,6 +357,10 @@
         <p>Point it at the exact release on Discogs. Search for your CD on <a href="https://www.discogs.com">discogs.com</a>, open its release page, and paste the address into the “Paste a Discogs release URL or ID” field in the rip window. Either the full URL, e.g. <code>https://www.discogs.com/release/12727624-…</code>, or just the number <code>12727624</code> works — Lossic fetches that release's cover and tags. Automatic lookup is deliberately strict (a blank cover is better than the wrong one, which would be burned into every track), so this is the intended way to resolve an obscure or regional pressing.</p>
       </details>
       <details>
+        <summary>Does Lossic support AccurateRip verification?</summary>
+        <p>No. AccurateRip requires low-level drive access that Apple's App Sandbox doesn't allow any App Store app — things like raw audio sectors, C2 error flags, subchannel data, the full TOC, and read-offset correction. That's why every Mac ripper with AccurateRip (such as XLD, dBpoweramp, fre:ac, and Silverside) is distributed outside the Mac App Store. Within the App Store, Lossic focuses on a smooth disc-to-pocket workflow: insert a CD for automatic album lookup, fetch metadata and artwork from MusicBrainz, iTunes, and Discogs, rip losslessly to FLAC or ALAC, save directly to your own Google Drive, and play across Mac, iPhone, and iPad.</p>
+      </details>
+      <details>
         <summary>How does the story feature work?</summary>
         <p>Swipe right from Now Playing and Lossic asks an AI to introduce the performer and the piece, using the track's embedded tags — and, with Gemini, the album cover — as context. Three suggested follow-up questions are one tap away, or open Ask More for a conversation about what's playing.</p>
       </details>
