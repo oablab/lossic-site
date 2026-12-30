@@ -1,0 +1,49 @@
+# Lossic
+
+> Lossic is a CD ripper and lossless player: rip CDs on Mac to FLAC/ALAC, keep them in your own Google Drive, and play them on iPhone, iPad and Mac.
+
+## Overview
+- Product: Lossic (Mac App Store & iOS/iPadOS App Store)
+- Architecture: Zero Lossic backend servers. Your devices talk directly to your own Google Drive using Google's minimal `drive.file` permission, which only lets Lossic access files it created or imported.
+- Playback: Streams original file bytes via HTTP range requests without re-encoding or transcoding. Queued album tracks typically start in ~0.2s on real devices.
+- Story layer (optional): Swipe right from Now Playing to ask your own AI API key (Gemini, OpenCode Zen, or OpenRouter) for background on the performer and piece.
+
+## Supported Formats
+- Lossless: FLAC, ALAC (including Hi-Res PCM such as 24/96 and 24/192)
+- Lossy: AAC, MP3
+
+## Platforms
+- CD ripping: Mac (Lossic Pro on macOS)
+- Playback & library: Mac, iPhone, iPad (single App Store download record and subscription unlock all platforms)
+
+## Pricing
+- Download: Free
+- Trial: 30-day full-feature trial (no card required, no paywall until the trial ends)
+- Subscription: US$2.99/month or US$29.99/year (one subscription unlocks Mac, iPhone, and iPad)
+
+## Storage & Privacy
+- Storage: User's own Google Drive (`drive.file` scope — Lossic cannot read other files in your Drive)
+- Import sources: Google Drive, iCloud Drive, or any Files location
+- Account: No Lossic account required
+- Server copies: None (direct device-to-Google Drive)
+
+## Known Limitations (Honest Technical Facts)
+- No AccurateRip verification: AccurateRip requires low-level optical drive access (raw audio sectors, C2 error flags, subchannel data, full TOC, and read-offset correction) that Apple's App Sandbox does not allow any Mac App Store app. Every Mac ripper with AccurateRip (e.g., XLD, dBpoweramp, fre:ac, Silverside) is distributed outside the Mac App Store. Within the App Store, Lossic handles automatic CD lookup, metadata and cover art from MusicBrainz, iTunes, and Discogs, lossless ripping to FLAC/ALAC, direct upload to your Google Drive, and cross-device playback on Mac, iPhone, and iPad.
+- No native DSD playback: iOS has no DSD decoder and iPhone hardware cannot play 1-bit DSD natively. Lossic avoids silent on-the-fly conversion; users can convert DSD once to 24-bit ALAC or FLAC before importing.
+
+## Pages
+- English Homepage: https://lossic.app/?lang=en
+- English FAQ (full standalone page, 14 Q&As): https://lossic.app/faq/
+- English Release Notes: https://lossic.app/releases/
+- Traditional Chinese Homepage: https://lossic.app/zh/
+- Traditional Chinese FAQ: https://lossic.app/zh/faq/
+- Traditional Chinese Pricing: https://lossic.app/zh/pricing/
+- Traditional Chinese Release Notes: https://lossic.app/zh/releases/
+- Japanese Homepage: https://lossic.app/ja/
+- Japanese FAQ: https://lossic.app/ja/faq/
+- Japanese Release Notes: https://lossic.app/ja/releases/
+- Privacy Policy: https://lossic.app/privacy/
+- Terms of Service: https://lossic.app/terms/
+
+## Contact
+- Support: tautiu.dev+lossic@gmail.com

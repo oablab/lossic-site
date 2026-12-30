@@ -11,7 +11,10 @@ carries its own body and heading stacks (PingFang TC / Songti TC for zh-Hant,
 Hiragino for ja, Apple SD Gothic Neo for ko) plus CJK-appropriate line-height and
 zero letter-spacing.
 """
+import html as html_mod
+import json
 import os
+import re
 import re
 
 SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -35,7 +38,12 @@ L["en"] = {
     "nav": ["Features", "How it works", "FAQ"],
     "support": "Support",
     "h1": "Your music collection doesn't live on a shelf.<br><em>It lives in your pocket.</em>",
+    "definition": "Lossic is a CD ripper and lossless player: rip CDs on Mac to FLAC/ALAC, keep them in your own Google Drive, and play them on iPhone, iPad and Mac.",
     "sub": "Lossless music in your own Google Drive, playing the moment you tap — no servers in between, no re-encoding. And with Lossic Pro on your Mac: insert a CD, and minutes later it plays on your iPhone. One unbroken pipeline, from disc to pocket.",
+    "faq_page_title": "Lossic FAQ — Lossless CD Ripper & Google Drive Player",
+    "faq_page_desc": "Answers to 14 common questions about Lossic: Google Drive privacy, AccurateRip and App Sandbox, DSD, formats, streaming speed, Discogs covers, AI stories, and pricing.",
+    "faq_page_link": "View full FAQ page →",
+    "faq_back_link": "← Back to Lossic",
     "badge": "Now on the App Store · iPhone &amp; Mac",
     "hero_alt": "Lossic on iPhone showing the My Library album grid with FLAC and ALAC tracks",
     "features_title": "Built like it's your library. Because it is.",
@@ -117,7 +125,12 @@ L["zh"] = {
     "nav": ["功能", "怎麼運作", "常見問題"],
     "support": "支援",
     "h1": '你的音樂收藏，不在書架上<br><em>在你的口袋裡</em>',
+    "definition": "Lossic 是一款 CD 轉錄工具與無損播放器：在 Mac 上將 CD 轉錄成 FLAC／ALAC，存在你自己的 Google Drive，並在 iPhone、iPad 與 Mac 上播放。",
     "sub": "放在你自己 Google Drive 的無損音樂，一點即播——中間沒有伺服器、不重新編碼。配上 Mac 的 Lossic Pro：放入 CD，幾分鐘後 iPhone 直接播放。從光碟到口袋，一口氣解決。",
+    "faq_page_title": "Lossic 常見問題 — 無損 CD 轉錄與 Google Drive 播放器",
+    "faq_page_desc": "完整解答關於 Lossic 的 14 個常見問題：Google Drive 隱私、AccurateRip 與 App Sandbox、DSD、支援格式、秒開速度、Discogs 封面、AI 導聆與價格。",
+    "faq_page_link": "單頁完整瀏覽所有常見問題 →",
+    "faq_back_link": "← 返回 Lossic 首頁",
     "badge": "已上架 App Store · iPhone 與 Mac",
     "hero_alt": "Lossic 在 iPhone 上顯示 My Library 專輯格狀畫面，含 FLAC 與 ALAC 曲目",
     "features_title": "把它當成你的音樂庫來打造——因為它本來就是。",
@@ -198,7 +211,12 @@ L["ja"] = {
     "nav": ["機能", "仕組み", "よくある質問"],
     "support": "サポート",
     "h1": 'あなたのコレクションは、棚の上ではなく<br><em>ポケットの中に</em>',
+    "definition": "Lossic は CD リッパー兼ロスレスプレイヤーです：Mac で CD を FLAC／ALAC にリッピングし、ご自身の Google Drive に保存して、iPhone・iPad・Mac で再生できます。",
     "sub": "あなた自身の Google Drive にあるロスレス音源が、タップした瞬間に鳴る——間にサーバーなし、再エンコードなし。Mac の Lossic Pro と合わせれば、CD を入れて数分後には iPhone で再生。ディスクからポケットまで、一本の流れ。",
+    "faq_page_title": "Lossic よくある質問 — ロスレス CD リッパー＆Google Drive プレイヤー",
+    "faq_page_desc": "Lossic に関する 14 のよくある質問：Google Drive のプライバシー、AccurateRip と App Sandbox、DSD、対応フォーマット、再生速度、Discogs ジャケット、AI 解説、価格。",
+    "faq_page_link": "すべての FAQ を 1 ページで見る →",
+    "faq_back_link": "← Lossic トップへ戻る",
     "badge": "App Store で公開中 · iPhone と Mac",
     "hero_alt": "iPhone の Lossic に表示された My Library アルバムグリッド（FLAC・ALAC 曲）",
     "features_title": "あなたのライブラリのために。文字どおりに。",
@@ -404,13 +422,80 @@ REMEMBER = """  <script>
   </script>"""
 
 
-def lang_switcher(current):
+def strip_html(text):
+    clean = re.sub(r"<[^>]+>", "", text)
+    return html_mod.unescape(re.sub(r"\s+", " ", clean)).strip()
+
+
+def json_ld_block(code, page_url, include_app=True):
+    t = L[code]
+    graph = [
+        {
+            "@type": "Organization",
+            "name": "Lossic",
+            "url": "https://lossic.app/",
+            "logo": "https://lossic.app/icon.png",
+            "email": "tautiu.dev+lossic@gmail.com",
+        }
+    ]
+    if include_app:
+        graph.append({
+            "@type": "SoftwareApplication",
+            "name": "Lossic",
+            "url": page_url,
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "macOS, iOS, iPadOS",
+            "description": t.get("definition") or strip_html(t["desc"]),
+            "offers": [
+                {
+                    "@type": "Offer",
+                    "name": "30-day free trial",
+                    "price": "0",
+                    "priceCurrency": "USD",
+                },
+                {
+                    "@type": "Offer",
+                    "name": "Monthly subscription",
+                    "price": "2.99",
+                    "priceCurrency": "USD",
+                    "billingIncrement": 1,
+                    "unitText": "MONTH",
+                },
+                {
+                    "@type": "Offer",
+                    "name": "Yearly subscription",
+                    "price": "29.99",
+                    "priceCurrency": "USD",
+                    "billingIncrement": 1,
+                    "unitText": "YEAR",
+                },
+            ],
+        })
+    graph.append({
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": strip_html(q),
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": strip_html(a),
+                },
+            }
+            for q, a in t["faq"]
+        ],
+    })
+    payload = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=2)
+    return f'  <script type="application/ld+json">\n{payload}\n  </script>'
+
+
+def lang_switcher(current, faq_page=False):
     parts = []
     for code, label in [("zh", "中文"), ("ja", "日本語"), ("ko", "한국어"), ("en", "EN")]:
-        href = "/" if code == "en" else f"/{code}/"
-        # ?lang=en so the router does not bounce an explicit EN choice back.
-        if code == "en":
-            href = "/?lang=en"
+        if faq_page and code in ("en", "zh", "ja"):
+            href = "/faq/" if code == "en" else f"/{code}/faq/"
+        else:
+            href = "/?lang=en" if code == "en" else f"/{code}/"
         cls = ' class="active"' if code == current else ""
         parts.append(f'<a{cls} href="{href}">{label}</a>')
     return "|".join(parts)
@@ -444,6 +529,10 @@ def page(code):
         releases_href = "/releases/" if code == "en" else f"/{code}/releases/"
         nav += f'\n      <a href="{releases_href}">{releases_label}</a>'
     og_url = "https://lossic.app" + t["path"]
+    definition_html = f'\n    <p class="definition">{t["definition"]}</p>' if t.get("definition") else ""
+    faq_href = "/faq/" if code == "en" else f"/{code}/faq/"
+    faq_more_html = f'\n    <p class="faq-more"><a href="{faq_href}">{t["faq_page_link"]}</a></p>' if t.get("faq_page_link") else ""
+    ld_html = json_ld_block(code, og_url, include_app=True) if code in ("en", "zh", "ja") else ""
 
     return f'''<!DOCTYPE html>
 <html lang="{t["lang_attr"]}">
@@ -460,6 +549,7 @@ def page(code):
 {HREFLANGS}
   <link rel="icon" type="image/png" href="/icon.png">
   <link rel="shortcut icon" href="/favicon.ico">
+{ld_html}
   <style>
     :root {{
       --sage: #A8B394;
@@ -613,6 +703,10 @@ def page(code):
     .faq details[open] summary::after {{ content: "–"; }}
     .faq details p {{ color: var(--muted); font-size: 0.95rem; padding-top: 0.6rem; }}
     .faq details code {{ font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.85em; background: var(--border); padding: 0.1em 0.35em; border-radius: 4px; overflow-wrap: anywhere; }}
+    .hero .definition {{ max-width: 640px; margin: 1.05rem auto 0; color: var(--ink); font-size: 0.98rem; line-height: 1.6; }}
+    .faq-more {{ text-align: center; margin-top: 1.4rem; font-size: 0.93rem; }}
+    .faq-more a {{ color: var(--sage-deep); text-decoration: none; font-weight: 600; }}
+    .faq-more a:hover {{ text-decoration: underline; }}
 
     .bottom-cta {{
       text-align: center; padding: 4.5rem 1.5rem;
@@ -658,7 +752,7 @@ def page(code):
 
   <header class="hero">
     <img class="app-icon" src="/icon.png" alt="Lossic app icon" width="108" height="108">
-    <h1>{t["h1"]}</h1>
+    <h1>{t["h1"]}</h1>{definition_html}
     <p class="sub">{t["sub"]}</p>
     <div class="badge">{t["badge"]}</div>
     <div class="cta-row">
@@ -692,7 +786,7 @@ def page(code):
 
   <section class="faq" id="faq">
     <h2 class="section-title">{t["faq_title"]}</h2>
-{faqs}
+{faqs}{faq_more_html}
   </section>
 
   <div class="bottom-cta">
@@ -713,6 +807,118 @@ def page(code):
 '''
 
 
+def faq_page(code):
+    t = L[code]
+    home_href = "/?lang=en" if code == "en" else f"/{code}/"
+    page_path = "/faq/" if code == "en" else f"/{code}/faq/"
+    page_url = "https://lossic.app" + page_path
+    items = "\n".join(
+        f'''      <article class="faq-item">
+        <h2>{q}</h2>
+        <p>{a}</p>
+      </article>''' for q, a in t["faq"])
+    hreflangs = """  <link rel="alternate" hreflang="en" href="https://lossic.app/faq/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://lossic.app/zh/faq/">
+  <link rel="alternate" hreflang="ja" href="https://lossic.app/ja/faq/">
+  <link rel="alternate" hreflang="x-default" href="https://lossic.app/faq/">"""
+    ld_html = json_ld_block(code, page_url, include_app=True)
+    return f'''<!DOCTYPE html>
+<html lang="{t["lang_attr"]}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{t["faq_page_title"]}</title>
+  <meta name="description" content="{t["faq_page_desc"]}">
+  <meta property="og:title" content="{t["faq_page_title"]}">
+  <meta property="og:description" content="{t["faq_page_desc"]}">
+  <meta property="og:image" content="https://lossic.app/og.png">
+  <meta property="og:url" content="{page_url}">
+{hreflangs}
+  <link rel="icon" type="image/png" href="/icon.png">
+  <link rel="shortcut icon" href="/favicon.ico">
+{ld_html}
+  <style>
+    :root {{
+      --sage: #A8B394;
+      --sage-deep: #4A5340;
+      --sage-tint: #E7EADD;
+      --ink: #333B2B;
+      --muted: #757D66;
+      --bg: #F6F5EE;
+      --card: #FDFDF9;
+      --border: #DEE2D4;
+    }}
+    * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+    html {{ -webkit-font-smoothing: antialiased; }}
+    body {{
+      background: var(--bg); color: var(--ink);
+      font-family: {t["font_body"]};
+      line-height: {t["line_height"]};
+    }}
+    nav {{
+      max-width: 1080px; margin: 0 auto; padding: 1.25rem 1.5rem;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.8rem;
+    }}
+    .brand {{
+      display: flex; align-items: center; gap: 0.6rem;
+      font-weight: 700; font-size: 1.05rem; letter-spacing: -0.01em;
+      color: var(--ink); text-decoration: none;
+    }}
+    .brand img {{ width: 28px; height: 28px; border-radius: 7px; }}
+    nav .links {{ display: flex; gap: 1.2rem; align-items: center; flex-wrap: wrap; }}
+    nav .links a {{ color: var(--muted); text-decoration: none; font-size: 0.92rem; font-weight: 500; }}
+    nav .links a:hover {{ color: var(--ink); }}
+    .lang {{ font-size: 0.82rem; color: var(--muted); }}
+    .lang a {{ color: var(--muted); text-decoration: none; padding: 0 0.25rem; }}
+    .lang a.active {{ color: var(--ink); font-weight: 700; }}
+    main {{ max-width: 760px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }}
+    .back {{ display: inline-block; margin-bottom: 1.2rem; color: var(--sage-deep); text-decoration: none; font-size: 0.92rem; font-weight: 600; }}
+    .back:hover {{ text-decoration: underline; }}
+    h1 {{ font-family: {t["font_head"]}; font-size: clamp(1.9rem, 4vw, 2.5rem); letter-spacing: {t["letter_spacing"]}; margin-bottom: 0.6rem; }}
+    .lead {{ color: var(--muted); font-size: 1rem; margin-bottom: 2.2rem; }}
+    .faq-item {{
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 1.35rem 1.5rem; margin-bottom: 1rem;
+    }}
+    .faq-item h2 {{ font-size: 1.08rem; font-weight: 700; margin-bottom: 0.55rem; line-height: 1.45; }}
+    .faq-item p {{ color: var(--muted); font-size: 0.96rem; line-height: 1.7; }}
+    .faq-item a {{ color: var(--sage-deep); }}
+    .faq-item code {{ font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.85em; background: var(--border); padding: 0.1em 0.35em; border-radius: 4px; overflow-wrap: anywhere; }}
+    footer {{
+      border-top: 1px solid var(--border);
+      padding: 2.2rem 1.5rem; text-align: center;
+      color: var(--muted); font-size: 0.88rem;
+    }}
+    footer a {{ color: var(--sage-deep); text-decoration: none; margin: 0 0.2rem; }}
+  </style>
+{REMEMBER}
+</head>
+<body>
+  <nav>
+    <a class="brand" href="{home_href}"><img src="/icon.png" alt="" width="28" height="28">Lossic</a>
+    <div class="links">
+      <a href="{home_href}#features">{t["nav"][0]}</a>
+      <a href="{home_href}#how">{t["nav"][1]}</a>
+      <a href="mailto:tautiu.dev+lossic@gmail.com">{t["support"]}</a>
+      <span class="lang">{lang_switcher(code, faq_page=True)}</span>
+    </div>
+  </nav>
+  <main>
+    <a class="back" href="{home_href}">{t["faq_back_link"]}</a>
+    <h1>{t["faq_title"]}</h1>
+    <p class="lead">{t["definition"]}</p>
+{items}
+  </main>
+  <footer>
+    <div>{t["footer_note"]}</div>
+    <div><a href="/privacy/">{t["legal_privacy"]}</a> · <a href="/terms/">{t["legal_terms"]}</a></div>
+    <div>{t["footer_rights"]}</div>
+  </footer>
+</body>
+</html>
+'''
+
+
 def main():
     for code, t in L.items():
         out_dir = os.path.join(SITE, t["dir"]) if t["dir"] else SITE
@@ -722,6 +928,14 @@ def main():
         with open(path, "w", encoding="utf-8") as f:
             f.write(html)
         print(f"{path}  {len(html.splitlines())} lines")
+        if code in ("en", "zh", "ja"):
+            faq_dir = os.path.join(out_dir, "faq")
+            os.makedirs(faq_dir, exist_ok=True)
+            fpath = os.path.join(faq_dir, "index.html")
+            fhtml = faq_page(code)
+            with open(fpath, "w", encoding="utf-8") as f:
+                f.write(fhtml)
+            print(f"{fpath}  {len(fhtml.splitlines())} lines")
 
 
 if __name__ == "__main__":

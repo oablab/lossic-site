@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lossic FAQ — Lossless CD Ripper & Google Drive Player</title>
+  <meta name="description" content="Answers to 14 common questions about Lossic: Google Drive privacy, AccurateRip and App Sandbox, DSD, formats, streaming speed, Discogs covers, AI stories, and pricing.">
+  <meta property="og:title" content="Lossic FAQ — Lossless CD Ripper & Google Drive Player">
+  <meta property="og:description" content="Answers to 14 common questions about Lossic: Google Drive privacy, AccurateRip and App Sandbox, DSD, formats, streaming speed, Discogs covers, AI stories, and pricing.">
+  <meta property="og:image" content="https://lossic.app/og.png">
+  <meta property="og:url" content="https://lossic.app/faq/">
+  <link rel="alternate" hreflang="en" href="https://lossic.app/faq/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://lossic.app/zh/faq/">
+  <link rel="alternate" hreflang="ja" href="https://lossic.app/ja/faq/">
+  <link rel="alternate" hreflang="x-default" href="https://lossic.app/faq/">
+  <link rel="icon" type="image/png" href="/icon.png">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "name": "Lossic",
+      "url": "https://lossic.app/",
+      "logo": "https://lossic.app/icon.png",
+      "email": "tautiu.dev+lossic@gmail.com"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Lossic",
+      "url": "https://lossic.app/faq/",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "macOS, iOS, iPadOS",
+      "description": "Lossic is a CD ripper and lossless player: rip CDs on Mac to FLAC/ALAC, keep them in your own Google Drive, and play them on iPhone, iPad and Mac.",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "30-day free trial",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "Monthly subscription",
+          "price": "2.99",
+          "priceCurrency": "USD",
+          "billingIncrement": 1,
+          "unitText": "MONTH"
+        },
+        {
+          "@type": "Offer",
+          "name": "Yearly subscription",
+          "price": "29.99",
+          "priceCurrency": "USD",
+          "billingIncrement": 1,
+          "unitText": "YEAR"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can Lossic see my music? Where does it go?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Your device talks to Google Drive directly — there is no Lossic server, so nothing ever passes through us. Music you rip or import is uploaded straight from your device to your own Drive."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can Lossic access everything in my Google Drive?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No — and it couldn't even if it wanted to. Lossic uses Google's most limited permission, drive.file: it can only see files that Lossic itself created or imported. Everything outside that is invisible to the app — Google enforces this at the API level, it is not a promise we make. One practical consequence: FLAC/ALAC files you already keep in Drive must be brought in through the Import feature. Copying them into the Lossic folder in Drive's web UI won't work — visibility follows who created the file, not which folder it sits in."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you support iCloud?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "As an import source — yes, today: the import picker shows iCloud Drive alongside Google Drive, and anything you pick is uploaded into your Lossic space. As a storage backend — not yet, and there is an honest technical reason: iCloud offers third-party apps no partial-read streaming interface, so playing a cloud-only file would mean downloading it whole before it makes a sound. Google Drive's HTTP interface is what makes Lossic's instant start (~0.2s), smart caching and cellular data budgets possible. An iCloud backend may come later as a convenience option, clearly labelled as sync-then-play."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you support DSD?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not for playback — and that's Apple, not us: iOS has no DSD decoder, and the iPhone's hardware can't play the 1-bit stream natively. Apps that claim DSD support convert it to PCM on the fly, which sits badly with a product built on bit-honesty. If you have a DSD collection, convert it once to 24-bit ALAC or FLAC with a desktop tool and import that — a well-done DSD64 → 24/176.4 conversion is transparent, and we'd rather you do it once, knowingly, than have us do it silently on every play. Hi-res PCM (24/96, 24/192) plays natively and shows its true badge."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which formats does it play?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ALAC and FLAC as first-class citizens, plus AAC and MP3. High-resolution files play with their format shown on the face of the player."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does streaming re-encode my files?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Never. Lossic streams the original bytes of your file with HTTP range requests and does not transcode them on the way."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How fast is “instant”?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A queued album track typically starts in about 0.2 seconds; a cold tap on a new file usually starts under a second on Wi-Fi. These are measured numbers from real devices, and staying honest about them is the whole product."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why Google Drive?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because you already pay for the storage. Lossic adds the part that was missing: a player that treats your Drive like a local music library."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "I'm ripping a CD and Lossic can't find the cover. What do I do?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Point it at the exact release on Discogs. Search for your CD on discogs.com, open its release page, and paste the address into the “Paste a Discogs release URL or ID” field in the rip window. Either the full URL, e.g. https://www.discogs.com/release/12727624-…, or just the number 12727624 works — Lossic fetches that release's cover and tags. Automatic lookup is deliberately strict (a blank cover is better than the wrong one, which would be burned into every track), so this is the intended way to resolve an obscure or regional pressing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Lossic support AccurateRip verification?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. AccurateRip requires low-level drive access that Apple's App Sandbox doesn't allow any App Store app — things like raw audio sectors, C2 error flags, subchannel data, the full TOC, and read-offset correction. That's why every Mac ripper with AccurateRip (such as XLD, dBpoweramp, fre:ac, and Silverside) is distributed outside the Mac App Store. Within the App Store, Lossic focuses on a smooth disc-to-pocket workflow: insert a CD for automatic album lookup, fetch metadata and artwork from MusicBrainz, iTunes, and Discogs, rip losslessly to FLAC or ALAC, save directly to your own Google Drive, and play across Mac, iPhone, and iPad."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does the story feature work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Swipe right from Now Playing and Lossic asks an AI to introduce the performer and the piece, using the track's embedded tags — and, with Gemini, the album cover — as context. Three suggested follow-up questions are one tap away, or open Ask More for a conversation about what's playing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need an AI subscription? What about my privacy?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You bring your own API key — Gemini, OpenCode Zen or OpenRouter. It's stored in the iOS Keychain and the app calls the provider directly; there is still no Lossic server in the loop. With Gemini you can opt in to Google Search grounding for fresher answers. No key? The player works exactly the same — the story layer is simply off."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can the AI get things wrong?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The introductions are generated text and may contain mistakes — treat them as a knowledgeable friend's take, not a reference work. The playback numbers, by contrast, are measured."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I get it? What does it cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Lossic is on the App Store now, for iPhone and Mac — one download record, one subscription that unlocks both. Every new install starts with a 30-day full-feature trial: no card, no paywall until the trial ends. After that it's US$2.99 a month or US$29.99 a year."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+    :root {
+      --sage: #A8B394;
+      --sage-deep: #4A5340;
+      --sage-tint: #E7EADD;
+      --ink: #333B2B;
+      --muted: #757D66;
+      --bg: #F6F5EE;
+      --card: #FDFDF9;
+      --border: #DEE2D4;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-font-smoothing: antialiased; }
+    body {
+      background: var(--bg); color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+    }
+    nav {
+      max-width: 1080px; margin: 0 auto; padding: 1.25rem 1.5rem;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.8rem;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 0.6rem;
+      font-weight: 700; font-size: 1.05rem; letter-spacing: -0.01em;
+      color: var(--ink); text-decoration: none;
+    }
+    .brand img { width: 28px; height: 28px; border-radius: 7px; }
+    nav .links { display: flex; gap: 1.2rem; align-items: center; flex-wrap: wrap; }
+    nav .links a { color: var(--muted); text-decoration: none; font-size: 0.92rem; font-weight: 500; }
+    nav .links a:hover { color: var(--ink); }
+    .lang { font-size: 0.82rem; color: var(--muted); }
+    .lang a { color: var(--muted); text-decoration: none; padding: 0 0.25rem; }
+    .lang a.active { color: var(--ink); font-weight: 700; }
+    main { max-width: 760px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+    .back { display: inline-block; margin-bottom: 1.2rem; color: var(--sage-deep); text-decoration: none; font-size: 0.92rem; font-weight: 600; }
+    .back:hover { text-decoration: underline; }
+    h1 { font-family: "New York", Georgia, "Times New Roman", serif; font-size: clamp(1.9rem, 4vw, 2.5rem); letter-spacing: -0.02em; margin-bottom: 0.6rem; }
+    .lead { color: var(--muted); font-size: 1rem; margin-bottom: 2.2rem; }
+    .faq-item {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 1.35rem 1.5rem; margin-bottom: 1rem;
+    }
+    .faq-item h2 { font-size: 1.08rem; font-weight: 700; margin-bottom: 0.55rem; line-height: 1.45; }
+    .faq-item p { color: var(--muted); font-size: 0.96rem; line-height: 1.7; }
+    .faq-item a { color: var(--sage-deep); }
+    .faq-item code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.85em; background: var(--border); padding: 0.1em 0.35em; border-radius: 4px; overflow-wrap: anywhere; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2.2rem 1.5rem; text-align: center;
+      color: var(--muted); font-size: 0.88rem;
+    }
+    footer a { color: var(--sage-deep); text-decoration: none; margin: 0 0.2rem; }
+  </style>
+  <script>
+    document.addEventListener("click", function (event) {
+      var link = event.target.closest(".lang a");
+      if (!link) return;
+      try { localStorage.setItem("lossic-lang", link.getAttribute("href")); } catch (e) {}
+    });
+  </script>
+</head>
+<body>
+  <nav>
+    <a class="brand" href="/?lang=en"><img src="/icon.png" alt="" width="28" height="28">Lossic</a>
+    <div class="links">
+      <a href="/?lang=en#features">Features</a>
+      <a href="/?lang=en#how">How it works</a>
+      <a href="mailto:tautiu.dev+lossic@gmail.com">Support</a>
+      <span class="lang"><a href="/zh/faq/">中文</a>|<a href="/ja/faq/">日本語</a>|<a href="/ko/">한국어</a>|<a class="active" href="/faq/">EN</a></span>
+    </div>
+  </nav>
+  <main>
+    <a class="back" href="/?lang=en">← Back to Lossic</a>
+    <h1>FAQ</h1>
+    <p class="lead">Lossic is a CD ripper and lossless player: rip CDs on Mac to FLAC/ALAC, keep them in your own Google Drive, and play them on iPhone, iPad and Mac.</p>
+      <article class="faq-item">
+        <h2>Can Lossic see my music? Where does it go?</h2>
+        <p>Your device talks to Google Drive directly — there is no Lossic server, so nothing ever passes through us. Music you rip or import is uploaded straight from your device to your own Drive.</p>
+      </article>
+      <article class="faq-item">
+        <h2>Can Lossic access everything in my Google Drive?</h2>
+        <p>No — and it couldn't even if it wanted to. Lossic uses Google's most limited permission, <em>drive.file</em>: it can only see files that Lossic itself created or imported. Everything outside that is invisible to the app — Google enforces this at the API level, it is not a promise we make. One practical consequence: FLAC/ALAC files you already keep in Drive must be brought in through the Import feature. Copying them into the Lossic folder in Drive's web UI won't work — visibility follows who created the file, not which folder it sits in.</p>
+      </article>
+      <article class="faq-item">
+        <h2>Do you support iCloud?</h2>
+        <p>As an import source — yes, today: the import picker shows iCloud Drive alongside Google Drive, and anything you pick is uploaded into your Lossic space. As a storage backend — not yet, and there is an honest technical reason: iCloud offers third-party apps no partial-read streaming interface, so playing a cloud-only file would mean downloading it whole before it makes a sound. Google Drive's HTTP interface is what makes Lossic's instant start (~0.2s), smart caching and cellular data budgets possible. An iCloud backend may come later as a convenience option, clearly labelled as sync-then-play.</p>
+      </article>
+      <article class="faq-item">
+        <h2>Do you support DSD?</h2>
+        <p>Not for playback — and that's Apple, not us: iOS has no DSD decoder, and the iPhone's hardware can't play the 1-bit stream natively. Apps that claim DSD support convert it to PCM on the fly, which sits badly with a product built on bit-honesty. If you have a DSD collection, convert it once to 24-bit ALAC or FLAC with a desktop tool and import that — a well-done DSD64 → 24/176.4 conversion is transparent, and we'd rather you do it once, knowingly, than have us do it silently on every play. Hi-res PCM (24/96, 24/192) plays natively and shows its true badge.</p>
+      </article>
+      <article class="faq-item">
+        <h2>Which formats does it play?</h2>
+        <p>ALAC and FLAC as first-class citizens, plus AAC and MP3. High-resolution files play with their format shown on the face of the player.</p>
+      </article>
+      <article class="faq-item">
+        <h2>Does streaming re-encode my files?</h2>
+        <p>Never. Lossic streams the original bytes of your file with HTTP range requests and does not transcode them on the way.</p>
+      </article>
+      <article class="faq-item">
+        <h2>How fast is “instant”?</h2>
+        <p>A queued album track typically starts in about 0.2 seconds; a cold tap on a new file usually starts under a second on Wi-Fi. These are measured numbers from real devices, and staying honest about them is the whole product.</p>
+      </article>
+      <article class="faq-item">
+        <h2>Why Google Drive?</h2>
+        <p>Because you already pay for the storage. Lossic adds the part that was missing: a player that treats your Drive like a local music library.</p>
+      </article>
+      <article class="faq-item">
+        <h2>I'm ripping a CD and Lossic can't find the cover. What do I do?</h2>
+        <p>Point it at the exact release on Discogs. Search for your CD on <a href="https://www.discogs.com">discogs.com</a>, open its release page, and paste the address into the “Paste a Discogs release URL or ID” field in the rip window. Either the full URL, e.g. <code>https://www.discogs.com/release/12727624-…</code>, or just the number <code>12727624</code> works — Lossic fetches that release's cover and tags. Automatic lookup is deliberately strict (a blank cover is better than the wrong one, which would be burned into every track), so this is the intended way to resolve an obscure or regional pressing.</p>
+      </article>
+      <article class="faq-item">
+        <h2>Does Lossic support AccurateRip verification?</h2>
+        <p>No. AccurateRip requires low-level drive access that Apple's App Sandbox doesn't allow any App Store app — things like raw audio sectors, C2 error flags, subchannel data, the full TOC, and read-offset correction. That's why every Mac ripper with AccurateRip (such as XLD, dBpoweramp, fre:ac, and Silverside) is distributed outside the Mac App Store. Within the App Store, Lossic focuses on a smooth disc-to-pocket workflow: insert a CD for automatic album lookup, fetch metadata and artwork from MusicBrainz, iTunes, and Discogs, rip losslessly to FLAC or ALAC, save directly to your own Google Drive, and play across Mac, iPhone, and iPad.</p>
+      </article>
+      <article class="faq-item">
+        <h2>How does the story feature work?</h2>
+        <p>Swipe right from Now Playing and Lossic asks an AI to introduce the performer and the piece, using the track's embedded tags — and, with Gemini, the album cover — as context. Three suggested follow-up questions are one tap away, or open Ask More for a conversation about what's playing.</p>
+      </article>
+      <article class="faq-item">
+        <h2>Do I need an AI subscription? What about my privacy?</h2>
+        <p>You bring your own API key — Gemini, OpenCode Zen or OpenRouter. It's stored in the iOS Keychain and the app calls the provider directly; there is still no Lossic server in the loop. With Gemini you can opt in to Google Search grounding for fresher answers. No key? The player works exactly the same — the story layer is simply off.</p>
+      </article>
+      <article class="faq-item">
+        <h2>Can the AI get things wrong?</h2>
+        <p>Yes. The introductions are generated text and may contain mistakes — treat them as a knowledgeable friend's take, not a reference work. The playback numbers, by contrast, are measured.</p>
+      </article>
+      <article class="faq-item">
+        <h2>How do I get it? What does it cost?</h2>
+        <p>Lossic is on the App Store now, for iPhone and Mac — one download record, one subscription that unlocks both. Every new install starts with a 30-day full-feature trial: no card, no paywall until the trial ends. After that it's US$2.99 a month or US$29.99 a year.</p>
+      </article>
+  </main>
+  <footer>
+    <div>From the maker of <a href="https://foldic.app">Foldic</a>.</div>
+    <div><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></div>
+    <div>© 2026 Lossic</div>
+  </footer>
+</body>
+</html>

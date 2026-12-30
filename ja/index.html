@@ -17,6 +17,169 @@
   <link rel="alternate" hreflang="x-default" href="https://lossic.app/">
   <link rel="icon" type="image/png" href="/icon.png">
   <link rel="shortcut icon" href="/favicon.ico">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "name": "Lossic",
+      "url": "https://lossic.app/",
+      "logo": "https://lossic.app/icon.png",
+      "email": "tautiu.dev+lossic@gmail.com"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Lossic",
+      "url": "https://lossic.app/ja/",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "macOS, iOS, iPadOS",
+      "description": "Lossic は CD リッパー兼ロスレスプレイヤーです：Mac で CD を FLAC／ALAC にリッピングし、ご自身の Google Drive に保存して、iPhone・iPad・Mac で再生できます。",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "30-day free trial",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "Monthly subscription",
+          "price": "2.99",
+          "priceCurrency": "USD",
+          "billingIncrement": 1,
+          "unitText": "MONTH"
+        },
+        {
+          "@type": "Offer",
+          "name": "Yearly subscription",
+          "price": "29.99",
+          "priceCurrency": "USD",
+          "billingIncrement": 1,
+          "unitText": "YEAR"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Lossic は私の音楽を見られますか？どこを経由しますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "端末が Google Drive と直接通信します。Lossic のサーバーは存在せず、何も私たちを経由しません。リッピングやインポートした音楽は、端末からあなた自身の Drive へ直接アップロードされます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Lossic は Google Drive の中身をすべて読めますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いいえ——読みたくても読めません。Lossic は Google の最も限定された権限 drive.file を使用します。Lossic 自身が作成・インポートしたファイルにしかアクセスできず、それ以外は API レベルで完全に不可視です。これは Google が強制する仕組みであり、私たちの約束事ではありません。実際上の影響がひとつ：Drive に既にある FLAC/ALAC は、「インポート」機能で取り込む必要があります。Drive のウェブ画面で Lossic フォルダにコピーしても読めません——可視性は「どのアプリが作成したか」に紐づき、フォルダには紐づかないためです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "iCloud には対応していますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "インポート元としては——今日から使えます。インポートのファイル選択には iCloud Drive も表示され、選んだファイルは Lossic のスペースにアップロードされます。保存先としては——まだです。理由は正直に：iCloud はサードパーティアプリに部分読み込みのストリーミング手段を提供しないため、クラウドのみのファイルは丸ごとダウンロードし終えるまで音が出ません。Lossic の瞬間再生（約0.2秒）、スマートキャッシュ、モバイル通信量の制御は、すべて Google Drive の HTTP インターフェイスの上に成り立っています。iCloud バックエンドは将来、「同期してから再生」と明示した利便性オプションとして追加されるかもしれません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "DSD には対応していますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "再生には対応していません——これは Apple の制約であって、私たちの怠慢ではありません。iOS に DSD デコーダはなく、iPhone のハードウェアは 1 ビットストリームをネイティブ再生できません。「DSD 対応」を謳うアプリは、実際には再生時にこっそり PCM へ変換しています——ビットへの誠実さを掲げる製品には合いません。DSD コレクションをお持ちなら、デスクトップツールで一度だけ 24-bit ALAC/FLAC に変換してからインポートしてください。良質な DSD64 → 24/176.4 変換は聴感上透明です。毎回の再生で黙って変換するより、一度だけ、知った上で変換するほうが誠実だと考えます。ハイレゾ PCM（24/96、24/192）はネイティブ対応で、バッジも正直に表示されます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "対応フォーマットは？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ALAC と FLAC を第一級として、AAC と MP3 にも対応。ハイレゾ音源のフォーマットはプレイヤーに表示されます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ストリーミングで再エンコードされますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "決してされません。HTTP レンジリクエストでファイルの元のバイトを送り、途中でトランスコードしません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "「一瞬」とは、どれくらい？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "キュー済みのアルバムトラックで約0.2秒。新しいファイルへのコールドタップは Wi-Fi でおおむね1秒以内。実機での計測値であり、この数字に正直であることが製品そのものです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "なぜ Google Drive？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ストレージ代はもう払っているからです。Lossic は欠けていた部分——Drive をローカルライブラリのように扱うプレイヤー——を足すだけです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "CD をリッピングしてもジャケットが見つかりません。どうすれば？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "どのリリースかを直接指定してください。Discogs でお手元の CD のリリースページを探し、その URL をリッピング画面の「Discogs のリリース URL または ID を貼り付け」欄に貼るだけです。URL 全体（例：https://www.discogs.com/release/12727624-…）でも、番号 12727624 だけでも構いません。Lossic がそのリリースのジャケットと曲情報を取得します。自動認識は意図的に厳しくしています（空白のジャケットは目に見えて直せますが、間違ったジャケットは全トラックに静かに焼き込まれてしまうため）。マイナー盤や地域限定盤ではこの方法が想定どおりの手順です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Lossic は AccurateRip 検証に対応していますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いいえ。AccurateRip には、Apple の App Sandbox がどの App Store アプリにも許可していない低レベルの光学ドライブアクセス（raw audio sectors、C2 エラーフラグ、subchannel、完全な TOC、read offset 補正など）が必要です。そのため、XLD、dBpoweramp、fre:ac、Silverside といった AccurateRip 対応の Mac リッパーはいずれも Mac App Store 外で配布されています。App Store の枠内で、Lossic は「ディスクからポケットへ」の手軽な流れに集中しています：CD を入れるだけでアルバムを自動認識し、MusicBrainz・iTunes・Discogs からメタデータとジャケットを取得して FLAC／ALAC にロスレス変換、ご自身の Google Drive へ直接保存して Mac・iPhone・iPad で再生できます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "「物語」機能はどう動くのですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "再生画面を右にスワイプすると、Lossic が AI に演奏者とその曲の紹介を頼みます。文脈はトラックに埋め込まれたタグから——Gemini の場合はアルバムジャケットも使います。提案された3つの質問はワンタップ、「もっと聞く」を開けば再生中の曲について会話を続けられます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "AI のサブスクリプションは必要？プライバシーは？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "API キーはご自身で用意します——Gemini、OpenCode Zen、OpenRouter のいずれか。キーは iOS のキーチェーンに保管され、アプリはプロバイダーと直接通信します。ここにも Lossic のサーバーは存在しません。Gemini では Google 検索グラウンディングをオプトインで有効にできます。キーがなければ？プレイヤーは何も変わらず動きます——物語のレイヤーが休んでいるだけです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "AI は間違えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "はい。紹介文は生成されたテキストであり、誤りを含むことがあります。事典ではなく、音楽に詳しい友人の語りとして受け取ってください。一方、再生速度の数字は実測値です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "入手方法と価格は？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Lossic は App Store で公開中です。iPhone と Mac は同じアプリページ、ひとつのサブスクリプションで両方が使えます。新規インストールにはすべて 30 日間の全機能トライアルが付きます——カード登録なし、期間中はペイウォールも出ません。その後は月額 US$2.99 または年額 US$29.99 です。"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
   <style>
     :root {
       --sage: #A8B394;
@@ -170,6 +333,10 @@
     .faq details[open] summary::after { content: "–"; }
     .faq details p { color: var(--muted); font-size: 0.95rem; padding-top: 0.6rem; }
     .faq details code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.85em; background: var(--border); padding: 0.1em 0.35em; border-radius: 4px; overflow-wrap: anywhere; }
+    .hero .definition { max-width: 640px; margin: 1.05rem auto 0; color: var(--ink); font-size: 0.98rem; line-height: 1.6; }
+    .faq-more { text-align: center; margin-top: 1.4rem; font-size: 0.93rem; }
+    .faq-more a { color: var(--sage-deep); text-decoration: none; font-weight: 600; }
+    .faq-more a:hover { text-decoration: underline; }
 
     .bottom-cta {
       text-align: center; padding: 4.5rem 1.5rem;
@@ -225,6 +392,7 @@
   <header class="hero">
     <img class="app-icon" src="/icon.png" alt="Lossic app icon" width="108" height="108">
     <h1>あなたのコレクションは、棚の上ではなく<br><em>ポケットの中に</em></h1>
+    <p class="definition">Lossic は CD リッパー兼ロスレスプレイヤーです：Mac で CD を FLAC／ALAC にリッピングし、ご自身の Google Drive に保存して、iPhone・iPad・Mac で再生できます。</p>
     <p class="sub">あなた自身の Google Drive にあるロスレス音源が、タップした瞬間に鳴る——間にサーバーなし、再エンコードなし。Mac の Lossic Pro と合わせれば、CD を入れて数分後には iPhone で再生。ディスクからポケットまで、一本の流れ。</p>
     <div class="badge">App Store で公開中 · iPhone と Mac</div>
     <div class="cta-row">
@@ -355,6 +523,7 @@
         <summary>入手方法と価格は？</summary>
         <p>Lossic は App Store で公開中です。iPhone と Mac は同じアプリページ、ひとつのサブスクリプションで両方が使えます。新規インストールにはすべて 30 日間の全機能トライアルが付きます——カード登録なし、期間中はペイウォールも出ません。その後は月額 US$2.99 または年額 US$29.99 です。</p>
       </details>
+    <p class="faq-more"><a href="/ja/faq/">すべての FAQ を 1 ページで見る →</a></p>
   </section>
 
   <div class="bottom-cta">
